@@ -40,13 +40,13 @@ See `.env.example`. You need a Neon database (`DATABASE_URL`, `DATABASE_URL_UNPO
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build |
-| `npm run lint` / `npm run format:check` | Lint and formatting checks |
-| `npm run db:migrate` | Apply migrations and regenerate the Prisma client |
-| `npm run db:studio` | Browse the database |
+| Command                                 | What it does                                      |
+| --------------------------------------- | ------------------------------------------------- |
+| `npm run dev`                           | Start the dev server                              |
+| `npm run build`                         | Production build                                  |
+| `npm run lint` / `npm run format:check` | Lint and formatting checks                        |
+| `npm run db:migrate`                    | Apply migrations and regenerate the Prisma client |
+| `npm run db:studio`                     | Browse the database                               |
 
 ## Data model
 
