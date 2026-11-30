@@ -20,10 +20,10 @@ export default function DashboardPage() {
                 <Welcome />
               </Suspense>
               <p className="max-w-2xl text-xl">{siteConfig.description}</p>
-              <Suspense fallback={<p>Loading board…</p>}>
-                <Board />
-              </Suspense>
             </div>
+            <Suspense fallback={<p>Loading board…</p>}>
+              <Board />
+            </Suspense>
           </div>
         </div>
       </main>
