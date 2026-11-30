@@ -2,6 +2,7 @@ import { siteConfig } from "@/lib/site";
 import { SignOutButton } from "@/components/sign-out-button";
 import { requireUser } from "@/lib/session";
 import { Suspense } from "react";
+import { Board } from "@/components/board";
 
 export default function DashboardPage() {
   return (
@@ -17,6 +18,7 @@ export default function DashboardPage() {
             <div className="max-w-2xl text-xl text-gray-700 md:text-2xl dark:text-gray-400">
               <Suspense fallback={<p>Loading…</p>}>
                 <Welcome />
+                <Board />
               </Suspense>
               {siteConfig.description}
             </div>

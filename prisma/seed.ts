@@ -2,6 +2,8 @@ import { faker } from "@faker-js/faker";
 import { db } from "../src/lib/db";
 
 async function main() {
+  const email = process.env.SEED_USER_EMAIL;
+  if (!email) throw new Error("Set SEED_USER_EMAIL in .env");
   await db.$transaction(
     async (tx) => {
       // 1. Clear tables (order matters!)
@@ -9,25 +11,26 @@ async function main() {
       await tx.resume.deleteMany();
       await tx.job.deleteMany();
       await tx.company.deleteMany();
-      await tx.user.deleteMany();
 
       // 2. Create the demo user with resumes
-      const user = await tx.user.create({
-        data: {
-          email: "demo@example.com",
-          name: "Demo User",
-          bio: "..........",
-          resumes: {
-            create: [
-              { title: "Frontend Engineer Resume", content: "..." },
-              { title: "Product Designer Resume", content: "..." },
-            ],
-          },
-        },
-        include: {
-          resumes: true,
+      const user = await tx.user.findUnique({
+        where: {
+          email,
         },
       });
+      if (!user) {
+        throw new Error("no user found!");
+      }
+
+      // Create Resumes
+      const resume = await tx.resume.create({
+        data: {
+          title: "Backend Engineer Resume",
+          content: "...",
+          userId: user.id,
+        },
+      });
+
       // 3. Create companies with jobs
       const jobIds: string[] = [];
 
@@ -78,7 +81,7 @@ async function main() {
             job: { connect: { id: jobIds[i] } },
             ...(isDiscovered
               ? null
-              : { resume: { connect: { id: user.resumes[0].id } } }),
+              : { resume: { connect: { id: resume.id } } }),
             appliedAt: isDiscovered ? null : faker.date.recent(),
           },
         });
