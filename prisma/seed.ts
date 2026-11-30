@@ -19,7 +19,7 @@ async function main() {
         },
       });
       if (!user) {
-        throw new Error(`No user with email ${email}. Sign in with GitHub once first, then run the seed.`;
+        throw new Error(`No user with email ${email}. Sign in with GitHub once first, then run the seed.`);
       }
 
       // Create Resumes

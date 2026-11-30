@@ -18,11 +18,11 @@ export default function DashboardPage() {
             <div className="max-w-2xl text-xl text-gray-700 md:text-2xl dark:text-gray-400">
               <Suspense fallback={<p>Loading…</p>}>
                 <Welcome />
-                 <p className="max-w-2xl text-xl ...">{siteConfig.description}</p>
+              </Suspense>
+                 <p className="max-w-2xl text-xl ">{siteConfig.description}</p>
                 <Suspense fallback={<p>Loading board…</p>}>
                   <Board />
                 </Suspense>
-              </Suspense>
             </div>
           </div>
         </div>
