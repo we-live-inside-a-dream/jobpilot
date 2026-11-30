@@ -1,4 +1,3 @@
-// src/components/board/column.tsx
 import type { ApplicationStatus } from "@/generated/prisma/client";
 import type { ApplicationWithJob } from "@/lib/applications";
 import { STATUS_LABELS } from "@/lib/statuses";
@@ -11,8 +10,8 @@ type ColumnProps = {
 
 export function Column({ status, applications }: ColumnProps) {
   return (
-    <section>
-      <h2 className="flex flex-col gap-3">
+    <section className="flex flex-col gap-3">
+      <h2>
         {STATUS_LABELS[status]} ({applications.length})
       </h2>
       {applications.length === 0 ? (

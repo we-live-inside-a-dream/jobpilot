@@ -1,4 +1,4 @@
-import { ApplicationWithJob } from "@/lib/applications";
+import type { ApplicationWithJob } from "@/lib/applications";
 
 type ApplicationCardProps = {
   application: ApplicationWithJob;
