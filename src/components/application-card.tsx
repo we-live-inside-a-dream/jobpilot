@@ -15,11 +15,9 @@ export function ApplicationCard({ application }: ApplicationCardProps) {
       <div>
         {application.matchScore === null ? "-" : `${application.matchScore}%`}
       </div>
-      <div>
-        {application.appliedAt && (
-          <div>Applied at: {application.appliedAt.toDateString()}</div>
-        )}
-      </div>
+      {application.appliedAt && (
+        <div>Applied at: {application.appliedAt.toDateString()}</div>
+      )}
     </div>
   );
 }
