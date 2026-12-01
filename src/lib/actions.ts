@@ -17,7 +17,7 @@ export async function updateApplicationStatus(
   }
 
   const result = await db.application.updateMany({
-    where: { id: applicationId },
+    where: { id: applicationId, userId: user.id },
     data: { status },
   });
   if (result.count === 0) {
