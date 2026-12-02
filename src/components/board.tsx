@@ -1,25 +1,15 @@
 import { getApplicationsForUser } from "@/lib/applications";
 import { requireUser } from "@/lib/session";
-import { STATUSES } from "@/lib/statuses";
-import { Column } from "./column";
+
+import { BoardClient } from "./board-client";
 
 export async function Board() {
   const user = await requireUser();
   const applications = await getApplicationsForUser(user.id);
-  const applicationsByStatus = Object.groupBy(
-    applications,
-    (application) => application.status,
-  );
 
   return (
     <div className="flex gap-4 overflow-x-auto">
-      {STATUSES.map((status) => (
-        <Column
-          key={status}
-          status={status}
-          applications={applicationsByStatus[status] ?? []}
-        />
-      ))}
+      <BoardClient applications={applications} />
     </div>
   );
 }
