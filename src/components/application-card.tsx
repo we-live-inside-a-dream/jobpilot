@@ -1,4 +1,5 @@
 import type { ApplicationWithJob } from "@/lib/applications";
+import { StatusSelect } from "./status-select";
 
 type ApplicationCardProps = {
   application: ApplicationWithJob;
@@ -18,6 +19,10 @@ export function ApplicationCard({ application }: ApplicationCardProps) {
       {application.appliedAt && (
         <div>Applied at: {application.appliedAt.toDateString()}</div>
       )}
+      <StatusSelect
+        applicationId={application.id}
+        status={application.status}
+      />
     </div>
   );
 }
