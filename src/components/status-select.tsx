@@ -1,5 +1,5 @@
 "use client";
-import { ApplicationStatus } from "@/generated/prisma/client";
+import type { ApplicationStatus } from "@/generated/prisma/client";
 import { useTransition } from "react";
 import { updateApplicationStatus } from "@/lib/actions";
 import { STATUSES, STATUS_LABELS } from "@/lib/statuses";
@@ -10,7 +10,7 @@ type StatusSelectProp = {
 };
 
 export function StatusSelect({ applicationId, status }: StatusSelectProp) {
-  const [isPending, startTransaction] = useTransition();
+  const [isPending, startTransition] = useTransition();
 
   return (
     <select
@@ -19,8 +19,8 @@ export function StatusSelect({ applicationId, status }: StatusSelectProp) {
       disabled={isPending}
       onChange={(event) => {
         const newStatus = event.target.value as ApplicationStatus;
-        startTransaction(async () => {
-          updateApplicationStatus(applicationId, status);
+        startTransition(async () => {
+          await updateApplicationStatus(applicationId, newStatus);
         });
       }}
     >
