@@ -8,7 +8,7 @@ type BoardClientProps = {
   applications: ApplicationWithJob[];
 };
 
-export async function BoardClient({ applications }: BoardClientProps) {
+export function BoardClient({ applications }: BoardClientProps) {
   const applicationsByStatus = Object.groupBy(
     applications,
     (application) => application.status,
