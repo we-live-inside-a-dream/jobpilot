@@ -14,7 +14,7 @@ export function StatusSelect({ applicationId, status }: StatusSelectProp) {
 
   return (
     <select
-      className="mt-2 w-full rounded-md border px-2 py-1"
+      className="mt-2 w-full rounded-md border px-2 py-1 text-sm disabled:opacity-50"
       defaultValue={status}
       disabled={isPending}
       onChange={(event) => {
