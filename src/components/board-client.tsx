@@ -23,10 +23,10 @@ export function BoardClient({ applications }: BoardClientProps) {
   const [optimisticApplications, moveApplication] = useOptimistic(
     applications,
     (current, update: { id: string; status: ApplicationStatus }) =>
-      current.map((applications) =>
-        applications.id === update.id
-          ? { ...applications, status: update.status }
-          : applications,
+      current.map((application) =>
+        application.id === update.id
+          ? { ...application, status: update.status }
+          : application,
       ),
   );
   const sensors = useSensors(
@@ -44,6 +44,12 @@ export function BoardClient({ applications }: BoardClientProps) {
     const status = over.id as ApplicationStatus;
 
     startTransition(async () => {
+      const application = optimisticApplications.find(
+        (application) => application.id === applicationId,
+      );
+      if (!application || application.status === status) {
+        return;
+      }
       moveApplication({ id: applicationId, status });
       await updateApplicationStatus(applicationId, status);
     });
@@ -56,6 +62,7 @@ export function BoardClient({ applications }: BoardClientProps) {
 
   return (
     <DndContext id="board" sensors={sensors} onDragEnd={handleDragEnd}>
+      <p className="h-5">{isPending && "saving..."}</p>
       <div className="flex gap-4 overflow-x-auto">
         {STATUSES.map((status) => (
           <Column
