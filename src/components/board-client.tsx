@@ -11,7 +11,7 @@ import {
   useSensors,
   type DragEndEvent,
 } from "@dnd-kit/core";
-import { useOptimistic ,useTransition } from "react";
+import { useOptimistic, useTransition } from "react";
 import { ApplicationStatus } from "@/generated/prisma/client";
 
 type BoardClientProps = {
@@ -20,7 +20,7 @@ type BoardClientProps = {
 
 export function BoardClient({ applications }: BoardClientProps) {
   const [isPending, startTransition] = useTransition();
-  const [optimisticItem, addOptimisticItem] = useOptimistic(applications)
+  const [optimisticItem, addOptimisticItem] = useOptimistic(applications);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
   );
@@ -33,7 +33,7 @@ export function BoardClient({ applications }: BoardClientProps) {
     }
 
     startTransition(async () => {
-      addOptimisticItem(applications)
+      addOptimisticItem(applications);
       await updateApplicationStatus(
         active.id.toString(),
         over.id as ApplicationStatus,
