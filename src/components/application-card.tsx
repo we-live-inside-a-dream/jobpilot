@@ -1,13 +1,26 @@
 import type { ApplicationWithJob } from "@/lib/applications";
 import { StatusSelect } from "./status-select";
+import { useDraggable } from "@dnd-kit/core";
+import { CSS } from "@dnd-kit/utilities";
 
 type ApplicationCardProps = {
   application: ApplicationWithJob;
 };
 
 export function ApplicationCard({ application }: ApplicationCardProps) {
+  const { attributes, listeners, setNodeRef, transform, isDragging } =
+    useDraggable({ id: application.id });
+
+  const style = { transform: CSS.Translate.toString(transform) };
+
   return (
-    <div className="rounded-lg border p-3 text-sm text-gray-500">
+    <div
+      ref={setNodeRef}
+      style={style}
+      {...listeners}
+      {...attributes}
+      className={`cursor-grab rounded-lg border p-3 text-sm text-gray-500 ${isDragging ? "relative z-10 opacity-75 shadow-lg" : ""}`}
+    >
       <h3 className="font-medium text-gray-900 dark:text-gray-100">
         {application.job.title}
       </h3>
