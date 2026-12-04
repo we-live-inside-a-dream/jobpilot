@@ -12,7 +12,7 @@ import {
   type DragEndEvent,
 } from "@dnd-kit/core";
 import { useOptimistic, useTransition } from "react";
-import { ApplicationStatus } from "@/generated/prisma/client";
+import type { ApplicationStatus } from "@/generated/prisma/client";
 
 type BoardClientProps = {
   applications: ApplicationWithJob[];
@@ -20,7 +20,15 @@ type BoardClientProps = {
 
 export function BoardClient({ applications }: BoardClientProps) {
   const [isPending, startTransition] = useTransition();
-  const [optimisticItem, addOptimisticItem] = useOptimistic(applications);
+  const [optimisticApplications, moveApplication] = useOptimistic(
+    applications,
+    (current, update: { id: string; status: ApplicationStatus }) =>
+      current.map((applications) =>
+        applications.id === update.id
+          ? { ...applications, status: update.status }
+          : applications,
+      ),
+  );
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
   );
@@ -32,17 +40,17 @@ export function BoardClient({ applications }: BoardClientProps) {
       return;
     }
 
+    const applicationId = active.id.toString();
+    const status = over.id as ApplicationStatus;
+
     startTransition(async () => {
-      addOptimisticItem(applications);
-      await updateApplicationStatus(
-        active.id.toString(),
-        over.id as ApplicationStatus,
-      );
+      moveApplication({ id: applicationId, status });
+      await updateApplicationStatus(applicationId, status);
     });
   }
 
   const applicationsByStatus = Object.groupBy(
-    applications,
+    optimisticApplications,
     (application) => application.status,
   );
 
