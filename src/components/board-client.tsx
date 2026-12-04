@@ -1,28 +1,62 @@
 "use client";
 
 import type { ApplicationWithJob } from "@/lib/applications";
+import { updateApplicationStatus } from "@/lib/actions";
 import { STATUSES } from "@/lib/statuses";
 import { Column } from "./column";
+import {
+  DndContext,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import { useOptimistic ,useTransition } from "react";
+import { ApplicationStatus } from "@/generated/prisma/client";
 
 type BoardClientProps = {
   applications: ApplicationWithJob[];
 };
 
 export function BoardClient({ applications }: BoardClientProps) {
+  const [isPending, startTransition] = useTransition();
+  const [optimisticItem, addOptimisticItem] = useOptimistic(applications)
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+  );
+
+  function handleDragEnd(event: DragEndEvent) {
+    const { active, over } = event;
+
+    if (!over) {
+      return;
+    }
+
+    startTransition(async () => {
+      addOptimisticItem(applications)
+      await updateApplicationStatus(
+        active.id.toString(),
+        over.id as ApplicationStatus,
+      );
+    });
+  }
+
   const applicationsByStatus = Object.groupBy(
     applications,
     (application) => application.status,
   );
 
   return (
-    <div className="flex gap-4 overflow-x-auto">
-      {STATUSES.map((status) => (
-        <Column
-          key={status}
-          status={status}
-          applications={applicationsByStatus[status] ?? []}
-        />
-      ))}
-    </div>
+    <DndContext id="board" sensors={sensors} onDragEnd={handleDragEnd}>
+      <div className="flex gap-4 overflow-x-auto">
+        {STATUSES.map((status) => (
+          <Column
+            key={status}
+            status={status}
+            applications={applicationsByStatus[status] ?? []}
+          />
+        ))}
+      </div>
+    </DndContext>
   );
 }
