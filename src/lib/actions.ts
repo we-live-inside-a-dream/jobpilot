@@ -30,7 +30,7 @@ export async function updateApplicationStatus(
 }
 
 export type CreateApplicationState = {
-  error?: Partial<Record<keyof NewApplicationInput, string[]>>;
+  errors?: Partial<Record<keyof NewApplicationInput, string[]>>;
   message?: string;
   success?: boolean;
 };
@@ -43,12 +43,12 @@ export async function createApplication(
 
   const result = newApplicationSchema.safeParse(Object.fromEntries(formData));
   if (!result.success) {
-    return { error: z.flattenError(result.error).fieldErrors };
+    return { errors: z.flattenError(result.error).fieldErrors };
   }
   const { title, companyName, url, location } = result.data;
 
   try {
-    db.$transaction(async (tx) => {
+    await db.$transaction(async (tx) => {
       const existingCompany = await tx.company.findFirst({
         where: { name: companyName },
       });
@@ -58,11 +58,15 @@ export async function createApplication(
           data: { name: companyName },
         }));
       const job = await tx.job.upsert({
-        where: { url, location },
-        update: { url, location, title },
+        where: { url },
+        update: {
+          title,
+          location: location || null,
+          company: { connect: { id: company.id } },
+        },
         create: {
           url,
-          location,
+          location: location || null,
           title,
           description: "",
           company: { connect: { id: company.id } },
