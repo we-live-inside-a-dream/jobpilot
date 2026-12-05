@@ -7,4 +7,4 @@ export const newApplicationSchema = z.object({
   location: z.string().trim().optional(),
 });
 
-type ApplicationSchema = z.infer<typeof newApplicationSchema>;
+export type NewApplicationInput = z.infer<typeof newApplicationSchema>;
