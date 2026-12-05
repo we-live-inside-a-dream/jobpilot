@@ -59,11 +59,7 @@ export async function createApplication(
         }));
       const job = await tx.job.upsert({
         where: { url },
-        update: {
-          title,
-          location: location || null,
-          company: { connect: { id: company.id } },
-        },
+        update: {},
         create: {
           url,
           location: location || null,
