@@ -61,7 +61,7 @@ export function NewApplicationForm() {
           type="submit"
           disabled={isPending}
         >
-          {isPending ? "Adding..." : "Submit"}
+          {isPending ? "Adding..." : "Add application"}
         </button>
         {state.message && <p className="text-red-600">{state.message}</p>}
         {state.success && <p className="text-green-600">Added</p>}
