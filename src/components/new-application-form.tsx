@@ -55,17 +55,17 @@ export function NewApplicationForm() {
         )}
       </label>
 
-      <button
-        className="mt-2 w-full rounded-md border px-2 py-1 text-sm disabled:opacity-50"
-        type="submit"
-        disabled={isPending}
-      >
-        {isPending ? "Adding..." : "Submit"}
-      </button>
-      <div>
+      <div className="flex items-center gap-3 sm:col-span-2">
+        <button
+          className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-50 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
+          type="submit"
+          disabled={isPending}
+        >
+          {isPending ? "Adding..." : "Submit"}
+        </button>
         {state.message && <p className="text-red-600">{state.message}</p>}
+        {state.success && <p className="text-green-600">Added</p>}
       </div>
-      <div>{state.success && <p className="text-green-600">Added</p>}</div>
     </form>
   );
 }

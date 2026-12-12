@@ -8,7 +8,7 @@ import { NewApplicationForm } from "@/components/new-application-form";
 export default function DashboardPage() {
   return (
     <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 dark:bg-black">
-      <main className="flex w-full flex-1 flex-col items-center justify-between bg-white px-16 py-32 sm:items-start dark:bg-black">
+      <main className="flex w-full flex-1 flex-col items-center justify-between bg-white py-32 sm:items-start sm:px-16 dark:bg-black">
         <div className="container mx-auto overflow-hidden p-8 md:rounded-lg md:p-10 lg:p-12">
           <div className="flex justify-between gap-6 md:gap-8 lg:gap-10">
             <h1 className="mb-20 text-3xl font-medium">{siteConfig.title}</h1>
@@ -26,7 +26,9 @@ export default function DashboardPage() {
               <summary className="cursor-pointer font-medium">
                 + Add application
               </summary>
-              <div className="mt-4">{<NewApplicationForm />}</div>
+              <div className="mt-4">
+                <NewApplicationForm />
+              </div>
             </details>
             <Suspense fallback={<p>Loading board…</p>}>
               <Board />
