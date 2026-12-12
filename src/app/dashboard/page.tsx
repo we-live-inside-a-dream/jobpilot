@@ -3,6 +3,7 @@ import { SignOutButton } from "@/components/sign-out-button";
 import { requireUser } from "@/lib/session";
 import { Suspense } from "react";
 import { Board } from "@/components/board";
+import { NewApplicationForm } from "@/components/new-application-form";
 
 export default function DashboardPage() {
   return (
@@ -21,6 +22,12 @@ export default function DashboardPage() {
               </Suspense>
               <p className="max-w-2xl text-xl">{siteConfig.description}</p>
             </div>
+            <details className="rounded-lg border p-4">
+              <summary className="cursor-pointer font-medium">
+                + Add application
+              </summary>
+              <div className="mt-4">{<NewApplicationForm />}</div>
+            </details>
             <Suspense fallback={<p>Loading board…</p>}>
               <Board />
             </Suspense>
