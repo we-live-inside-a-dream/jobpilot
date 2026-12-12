@@ -17,6 +17,7 @@ export function NewApplicationForm() {
         Job Title
         <input
           name="title"
+          defaultValue={state.fields?.title}
           className="rounded-md border px-3 py-2 font-normal"
         />
         {state.errors?.title && (
@@ -27,6 +28,7 @@ export function NewApplicationForm() {
         Company Name
         <input
           name="companyName"
+          defaultValue={state.fields?.companyName}
           className="rounded-md border px-3 py-2 font-normal"
         />
         {state.errors?.companyName && (
@@ -37,6 +39,7 @@ export function NewApplicationForm() {
         Link to website
         <input
           name="url"
+          defaultValue={state.fields?.url}
           type="url"
           className="rounded-md border px-3 py-2 font-normal"
         />
@@ -48,6 +51,7 @@ export function NewApplicationForm() {
         Location (optional)
         <input
           name="location"
+          defaultValue={state.fields?.location}
           className="rounded-md border px-3 py-2 font-normal"
         />
         {state.errors?.location && (
