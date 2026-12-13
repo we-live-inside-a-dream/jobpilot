@@ -1,9 +1,9 @@
 type FieldProps = {
   label: string;
   name: string;
-  defaultValue: string;
+  defaultValue?: string;
   error?: string;
-  type: string;
+  type?: string;
 };
 
 export function Field({

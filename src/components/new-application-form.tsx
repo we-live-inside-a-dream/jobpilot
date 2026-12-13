@@ -17,17 +17,15 @@ export function NewApplicationForm() {
       <Field
         label="Job Title"
         name="title"
-        type="text"
         error={state.errors?.title?.[0]}
-        defaultValue={state.fields?.title ?? ""}
+        defaultValue={state.fields?.title}
       />
 
       <Field
         label="Company Name"
         name="companyName"
-        type="text"
         error={state.errors?.companyName?.[0]}
-        defaultValue={state.fields?.companyName ?? ""}
+        defaultValue={state.fields?.companyName}
       />
 
       <Field
@@ -35,15 +33,14 @@ export function NewApplicationForm() {
         name="url"
         type="url"
         error={state.errors?.url?.[0]}
-        defaultValue={state.fields?.url ?? ""}
+        defaultValue={state.fields?.url}
       />
 
       <Field
         label="Location (optional)"
         name="location"
-        type="text"
         error={state.errors?.location?.[0]}
-        defaultValue={state.fields?.location ?? ""}
+        defaultValue={state.fields?.location}
       />
 
       <div className="flex items-center gap-3 sm:col-span-2">
