@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { createApplication, type CreateApplicationState } from "@/lib/actions";
+import { Field } from "./field";
 
 const initialState: CreateApplicationState = {};
 
@@ -13,51 +14,34 @@ export function NewApplicationForm() {
 
   return (
     <form action={formAction} className="grid gap-4 sm:grid-cols-2">
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Job Title
-        <input
-          name="title"
-          defaultValue={state.fields?.title}
-          className="rounded-md border px-3 py-2 font-normal"
-        />
-        {state.errors?.title && (
-          <span className="text-red-600">{state.errors.title[0]}</span>
-        )}
-      </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Company Name
-        <input
-          name="companyName"
-          defaultValue={state.fields?.companyName}
-          className="rounded-md border px-3 py-2 font-normal"
-        />
-        {state.errors?.companyName && (
-          <span className="text-red-600">{state.errors.companyName[0]}</span>
-        )}
-      </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Link to website
-        <input
-          name="url"
-          defaultValue={state.fields?.url}
-          type="url"
-          className="rounded-md border px-3 py-2 font-normal"
-        />
-        {state.errors?.url && (
-          <span className="text-red-600">{state.errors.url[0]}</span>
-        )}
-      </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Location (optional)
-        <input
-          name="location"
-          defaultValue={state.fields?.location}
-          className="rounded-md border px-3 py-2 font-normal"
-        />
-        {state.errors?.location && (
-          <span className="text-red-600">{state.errors.location[0]}</span>
-        )}
-      </label>
+      <Field
+        label="Job Title"
+        name="title"
+        error={state.errors?.title?.[0]}
+        defaultValue={state.fields?.title}
+      />
+
+      <Field
+        label="Company Name"
+        name="companyName"
+        error={state.errors?.companyName?.[0]}
+        defaultValue={state.fields?.companyName}
+      />
+
+      <Field
+        label="Link to website"
+        name="url"
+        type="url"
+        error={state.errors?.url?.[0]}
+        defaultValue={state.fields?.url}
+      />
+
+      <Field
+        label="Location (optional)"
+        name="location"
+        error={state.errors?.location?.[0]}
+        defaultValue={state.fields?.location}
+      />
 
       <div className="flex items-center gap-3 sm:col-span-2">
         <button
