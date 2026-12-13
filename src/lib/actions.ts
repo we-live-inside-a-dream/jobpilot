@@ -31,6 +31,7 @@ export async function updateApplicationStatus(
 
 export type CreateApplicationState = {
   errors?: Partial<Record<keyof NewApplicationInput, string[]>>;
+  fields?: Partial<Record<keyof NewApplicationInput, string>>;
   message?: string;
   success?: boolean;
 };
@@ -42,8 +43,14 @@ export async function createApplication(
   const user = await requireUser();
 
   const result = newApplicationSchema.safeParse(Object.fromEntries(formData));
+  const fields = {
+    title: String(formData.get("title") ?? ""),
+    companyName: String(formData.get("companyName") ?? ""),
+    url: String(formData.get("url") ?? ""),
+    location: String(formData.get("location") ?? ""),
+  };
   if (!result.success) {
-    return { errors: z.flattenError(result.error).fieldErrors };
+    return { errors: z.flattenError(result.error).fieldErrors, fields };
   }
   const { title, companyName, url, location } = result.data;
 
@@ -81,7 +88,7 @@ export async function createApplication(
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2002"
     ) {
-      return { message: "You are already tracking this job" };
+      return { message: "You are already tracking this job", fields };
     }
     throw error;
   }
