@@ -20,43 +20,47 @@ export default async function ApplicationPage({
       <Link href="/dashboard" className="text-sm text-gray-500 hover:underline">
         ← Back to board
       </Link>
-      <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-        <label className="text-gray-500">Title</label>
-        <h1 className="text-2xl font-semibold">{userApplication.job.title}</h1>
-        <label className="text-gray-500">Company Name</label>
-        <div className="text-gray-900 dark:text-gray-100">
+      <h1 className="mt-4 text-2xl font-semibold">
+        {userApplication.job.title}
+      </h1>
+
+      <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        <dt className="text-gray-500">Company Name</dt>
+        <dd className="text-gray-900 dark:text-gray-100">
           {userApplication.job.company.name}
-        </div>
-        <label className="text-gray-500">Location</label>
-        <div className="text-gray-900 dark:text-gray-100">
-          {userApplication.job.location}
-        </div>
-        <label className="text-gray-500">Status</label>
-        <div className="text-gray-900 dark:text-gray-100">
+        </dd>
+
+        <dt className="text-gray-500">Location</dt>
+        <dd className="text-gray-900 dark:text-gray-100">
+          {userApplication.job.location ?? "-"}
+        </dd>
+
+        <dt className="text-gray-500">Status</dt>
+        <dd className="text-gray-900 dark:text-gray-100">
           {STATUS_LABELS[userApplication.status]}
-        </div>
-        <label className="text-gray-500">Score</label>
-        <div className="text-gray-900 dark:text-gray-100">
+        </dd>
+
+        <dt className="text-gray-500">Score</dt>
+        <dd className="text-gray-900 dark:text-gray-100">
           {userApplication.matchScore === null
             ? "-"
             : `${userApplication.matchScore}%`}
-        </div>
-        <label className="text-gray-500">Applied at</label>
-        <div className="text-gray-900 dark:text-gray-100">
-          {userApplication.appliedAt?.toLocaleDateString() === undefined
-            ? "_"
-            : userApplication.appliedAt?.toLocaleDateString()}
-        </div>
+        </dd>
 
-        <a
-          className="text-blue-600 hover:underline"
-          href={userApplication.job.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View posting ↗
-        </a>
-      </div>
+        <dt className="text-gray-500">Applied at</dt>
+        <dd className="text-gray-900 dark:text-gray-100">
+          {userApplication.appliedAt?.toLocaleDateString() ?? "-"}
+        </dd>
+      </dl>
+
+      <a
+        className="mt-6 inline-block text-blue-600 hover:underline"
+        href={userApplication.job.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View Job Posting ↗
+      </a>
     </main>
   );
 }
