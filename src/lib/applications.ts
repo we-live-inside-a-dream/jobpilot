@@ -11,6 +11,21 @@ export async function getApplicationsForUser(userId: string) {
   return records;
 }
 
+export async function getApplicationForUser(
+  userId: string,
+  applicationId: string,
+) {
+  const record = await db.application.findFirst({
+    where: {
+      userId,
+      id: applicationId,
+    },
+    include: { job: { include: { company: true } }, resume: true },
+  });
+
+  return record;
+}
+
 // exporting Type
 export type ApplicationWithJob = Awaited<
   ReturnType<typeof getApplicationsForUser>
