@@ -1,4 +1,3 @@
-import { Field } from "@/components/field";
 import { getApplicationForUser } from "@/lib/applications";
 import { requireUser } from "@/lib/session";
 import Link from "next/link";
